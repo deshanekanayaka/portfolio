@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://tharidu.dev/sitemap.xml
+
+# Machine-readable summary of this site
+# https://tharidu.dev/llms.txt

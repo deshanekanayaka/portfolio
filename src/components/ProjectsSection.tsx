@@ -1,147 +1,81 @@
-import { useState, useRef } from 'react'
-import ProjectCard, { ProjectData } from './ProjectCard'
+import Section from './Section'
+import TechChip from './TechChip'
 
-const projects: ProjectData[] = [
+type Project = {
+  title: string
+  lead: string
+  stack: string[]
+  demo: string
+  github: string
+}
+
+const projects: Project[] = [
   {
-    title: 'Diacify — Clinical Decision Support System',
-    description: 'ML system that ranks diabetic patients by urgency. Rebuilt from a 53% university submission to 94% Random Forest accuracy.',
-    lead: 'A clinical dashboard that ranks diabetic patients by urgency, so a clinician sees the highest-risk cases first.',
-    typeBadge: 'ML · Full-stack',
-    statBadge: '94% accuracy',
-    stack: ['React 19', 'Express', 'Supabase', 'Postgres', 'scikit-learn', 'Zod', 'Vercel'],
+    title: 'Diacify',
+    lead: 'Clinical dashboard that ranks diabetic patients by urgency, so the highest-risk cases surface first.',
+    stack: ['React 19', 'Express', 'Supabase', 'Postgres', 'scikit-learn'],
     demo: 'https://diacify.vercel.app/',
     github: 'https://github.com/deshanekanayaka/diacify',
-    flagship: true,
-    screenshot: '/screenshots/diacify.webp',
   },
   {
-    title: 'ClaimLens — AI Damage Claim Triage',
-    description: 'Three call LLM pipeline that inspects claim photos against the claimant transcript and returns a structured verdict: supported, contradicted, or not enough information. Red teamed against 12 adversarial scenarios, 8 defects found and fixed.',
-    lead: 'Reads a damage claim, inspects the photos, and returns a verdict on whether the story matches the evidence. The kind of LLM pipeline work an AI engineering role runs on.',
-    typeBadge: 'AI · Full-stack',
-    statBadge: '8 defects found & fixed',
-    stack: ['Next.js 15', 'FastAPI', 'Python', 'Anthropic SDK', 'SQLite', 'TypeScript', 'Tailwind v4'],
+    title: 'ClaimLens',
+    lead: 'LLM pipeline that reads a damage claim, inspects the photos and rules on whether the story matches the evidence.',
+    stack: ['Next.js 15', 'FastAPI', 'Python', 'Anthropic SDK', 'SQLite'],
     demo: 'https://claimlens-navy.vercel.app/',
     github: 'https://github.com/deshanekanayaka/claimlens',
-    screenshot: '/screenshots/claimlens.webp',
   },
   {
-    title: 'Agile Group Web Application',
-    description: 'Full-stack Django 5 app delivered to a SKY Engineering client in a 12-week agile sprint. Implemented the Spotify Squad Health Check model across four user tiers with role-based dashboards.',
-    typeBadge: 'Full-stack',
-    statBadge: '20 end-to-end tests',
-    stack: ['Django 5', 'Python', 'Bootstrap 5', 'SQLite', 'JavaScript'],
+    title: 'Squad Health Check',
+    lead: 'Django app delivered to a SKY Engineering client in a 12-week sprint, with role-based dashboards for four user tiers.',
+    stack: ['Django 5', 'Python', 'Bootstrap 5', 'SQLite'],
     demo: 'https://web-production-8ef73.up.railway.app/login/',
     github: 'https://github.com/deshanekanayaka/Software-Development-Group-Project',
-    screenshot: '/screenshots/sky-health-check.webp',
   },
   {
-    title: 'Java REST API + React Frontend',
-    description: 'Spring Boot 3.2 REST API with 8 CRUD endpoints for staff management. Typed exception hierarchy, DTO contracts, JUnit/Mockito tests, Swagger docs. Deployed on Railway and Vercel.',
-    typeBadge: 'API',
-    statBadge: '8 endpoints',
-    stack: ['Spring Boot 3.2', 'PostgreSQL', 'JUnit 5', 'React 18', 'TypeScript'],
+    title: 'Health Centre API',
+    lead: 'Spring Boot staff-management API with a typed exception hierarchy, DTO contracts and a React client.',
+    stack: ['Spring Boot 3.2', 'PostgreSQL', 'JUnit 5', 'React 18'],
     demo: 'https://health-centre-application.vercel.app/',
     github: 'https://github.com/deshanekanayaka/HealthCentreApplication',
-    screenshot: '/screenshots/java-api.webp',
   },
   {
-    title: 'Yurjinia — Project Management SPA',
-    description: 'Jira-style SPA with Kanban board, per-project ticket management, reusable shadcn/ui component library, and TanStack Query for server state.',
-    typeBadge: 'Frontend',
-    statBadge: 'React 19 · TanStack',
+    title: 'Yurjinia',
+    lead: 'Jira-style project tracker with a Kanban board, per-project tickets and TanStack Query for server state.',
     stack: ['React 19', 'TypeScript', 'TanStack Router', 'Zustand', 'Clerk'],
     demo: 'https://yurjinia-frontend.vercel.app/',
     github: 'https://github.com/deshanekanayaka/Yurjinia-Frontend',
-    screenshot: '/screenshots/yurjinia.webp',
   },
   {
-    title: 'Potions Guide — TypeScript SPA',
-    description: 'React SPA consuming the Potter DB API. Debounced search reduced API calls by 70% and cut response time to under 200ms.',
-    typeBadge: 'Frontend',
-    statBadge: '70% fewer API calls',
-    stack: ['React', 'TypeScript', 'REST API', 'Vite'],
+    title: 'Potions Guide',
+    lead: 'React client over the Potter DB API, where debounced search cut calls by 70% and response time to under 200ms.',
+    stack: ['React', 'TypeScript', 'Vite'],
     demo: 'https://potions-guide.vercel.app',
     github: 'https://github.com/deshanekanayaka/Potions-Guide',
-    screenshot: '/screenshots/potions-guide.webp',
   },
 ]
 
 export default function ProjectsSection() {
-  const [tab, setTab] = useState<'featured' | 'all'>('featured')
-  const sectionRef = useRef<HTMLElement>(null)
-
-  const shown = tab === 'featured' ? projects.filter((_, i) => i < 2) : projects
-
   return (
-    <section id="projects" ref={sectionRef}>
-      <div className="page-container">
-
-        {/* Ted-style heading */}
-        <h2 style={{
-          fontSize: 36, fontWeight: 700, color: 'var(--text-bold)',
-          letterSpacing: '-0.03em', lineHeight: 1,
-          marginBottom: 24,
-        }}>
-          projects.
-        </h2>
-
-        {/* Tab toggle — Ted style: pill toggle not underline tabs */}
-        <div style={{
-          display: 'inline-flex',
-          background: 'var(--surface-raised)',
-          border: '1px solid var(--border)',
-          borderRadius: 10,
-          padding: 4,
-          marginBottom: 20,
-          gap: 2,
-        }}>
-          {(['featured', 'all'] as const).map(t => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTab(t)}
-              aria-pressed={tab === t}
-              style={{
-                fontSize: 13, fontWeight: 500,
-                padding: '7px 18px',
-                borderRadius: 7,
-                border: 'none',
-                background: tab === t ? 'var(--surface)' : 'transparent',
-                color: tab === t ? 'var(--text-primary)' : 'var(--text-muted)',
-                boxShadow: tab === t ? '0 1px 4px rgba(0,0,0,0.08)' : 'none',
-                cursor: 'pointer',
-                transition: 'all 0.15s',
-              }}
-            >
-              {t === 'featured' ? 'Featured' : 'All Projects'}
-            </button>
-          ))}
-        </div>
-
-        {/* Cards grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, 1fr)',
-          gap: 16,
-        }} className="projects-grid">
-          {shown.map((p, index) => {
-            const isLastOdd = index === shown.length - 1 && shown.length % 2 !== 0
-            return (
-              <div key={p.title} style={{ gridColumn: isLastOdd ? '1 / -1' : undefined }} className={isLastOdd ? 'last-odd-card' : undefined}>
-                <ProjectCard project={p} />
-              </div>
-            )
-          })}
-        </div>
+    <Section id="projects" title="Projects">
+      <div className="list list-split">
+        {projects.map(p => (
+          <article key={p.title} className="item">
+            <div className="item-head">
+              <h3>
+                <a href={p.demo} target="_blank" rel="noopener noreferrer">{p.title}</a>
+              </h3>
+            </div>
+            <p>{p.lead}</p>
+            <div className="chips">
+              {p.stack.map(t => <TechChip key={t} label={t} />)}
+            </div>
+            <div className="links">
+              <a href={p.demo} target="_blank" rel="noopener noreferrer">Live site</a>
+              <a href={p.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+        ))}
       </div>
-
-      <style>{`
-        @media (max-width: 640px) {
-          .projects-grid { grid-template-columns: 1fr !important; }
-          .last-odd-card { grid-column: span 1 !important; }
-        }
-      `}</style>
-    </section>
+    </Section>
   )
 }

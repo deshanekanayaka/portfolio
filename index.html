@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0C0D10" />
 
     <title>Tharidu Deshan Ekanayaka | Software Engineer, London</title>
     <meta name="description" content="Software engineer in London. First Class CS graduate (Westminster) building full-stack and AI/ML systems. Open to graduate SWE and junior AI/ML roles." />
@@ -25,28 +26,47 @@
     <meta name="twitter:image" content="https://tharidu.dev/og-image.png" />
     <meta name="twitter:image:alt" content="Tharidu Ekanayaka, software engineer in London. Backend-leaning full-stack, working into AI engineering." />
 
-    <!-- Fonts: loaded off the critical path. Weight 300 was never used in the
-         app, so it is no longer requested. display=swap renders text in the
-         system fallback immediately, then swaps to Inter. -->
+    <!-- Fonts. Instrument Serif carries the one display line, IBM Plex Sans the
+         body, IBM Plex Mono the dates and labels. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    />
-    <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      media="print"
-      onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif&display=swap"
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      />
-    </noscript>
+
+    <!-- Paint the stored theme before first paint, so a light-theme visitor
+         never sees the dark default flash. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (e) {}
+      })()
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tharidu Ekanayaka",
+        "url": "https://tharidu.dev/",
+        "email": "mailto:deshan.ekan@gmail.com",
+        "jobTitle": "Software Engineer",
+        "worksFor": { "@type": "Organization", "name": "Faber Motors" },
+        "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Westminster" },
+        "sameAs": [
+          "https://github.com/deshanekanayaka",
+          "https://www.linkedin.com/in/thariduekanayaka/"
+        ],
+        "knowsAbout": ["TypeScript", "Python", "React", "Node.js", "FastAPI", "Spring Boot", "Postgres", "LLM systems"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

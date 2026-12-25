@@ -1,0 +1,33 @@
+# Tharidu Ekanayaka
+
+> Software engineer in London, United Kingdom. Backend-leaning full-stack work,
+> Python data pipelines and LLM systems. First Class BSc Computer Science,
+> University of Westminster, 2026. Contact: deshan.ekan@gmail.com
+
+## Current work
+
+- [Faber Motors](https://tharidu.dev/#work): Software Engineer, December 2026 to now, London, hybrid. Sole developer on the internal operations system staff use to track weekly rent, chase missed payments and handle driving fines for a Tesla and eBike rental fleet. Redesigned and shipped the payments and contracts pages, writing tests for the existing behaviour first.
+- [Ferro Maps](https://www.ferromaps.com/): Founding Contributor, October 2026 to now, London, hybrid. Built a Python data pipeline that matches parking records against open map data and writes back only through a dry run, an undo and a read-back check. Cut paid AI usage by sending most records through deterministic code.
+
+## Projects
+
+- [Diacify](https://diacify.vercel.app/): Clinical dashboard that ranks diabetic patients by urgency. React 19, Express, Supabase, Postgres, scikit-learn. [Source](https://github.com/deshanekanayaka/diacify)
+- [ClaimLens](https://claimlens-navy.vercel.app/): LLM pipeline that reads a damage claim, inspects the photos and rules on whether the story matches the evidence. Next.js 15, FastAPI, Python, Anthropic SDK, SQLite. [Source](https://github.com/deshanekanayaka/claimlens)
+- [Squad Health Check](https://web-production-8ef73.up.railway.app/login/): Django app delivered to a SKY Engineering client in a 12-week sprint, with role-based dashboards for four user tiers. Django 5, Python, Bootstrap 5, SQLite. [Source](https://github.com/deshanekanayaka/Software-Development-Group-Project)
+- [Health Centre API](https://health-centre-application.vercel.app/): Spring Boot staff-management API with a typed exception hierarchy, DTO contracts and a React client. Spring Boot 3.2, PostgreSQL, JUnit 5, React 18. [Source](https://github.com/deshanekanayaka/HealthCentreApplication)
+- [Yurjinia](https://yurjinia-frontend.vercel.app/): Jira-style project tracker with a Kanban board, per-project tickets and TanStack Query for server state. React 19, TypeScript, TanStack Router, Zustand, Clerk. [Source](https://github.com/deshanekanayaka/Yurjinia-Frontend)
+- [Potions Guide](https://potions-guide.vercel.app): React client over the Potter DB API, where debounced search cut calls by 70% and response time to under 200ms. React, TypeScript, Vite. [Source](https://github.com/deshanekanayaka/Potions-Guide)
+
+## Skills
+
+- Languages: TypeScript, JavaScript, Python, Java, SQL
+- Backend: Node.js, Express, FastAPI, Spring Boot, Django, Postgres, SQLite, Supabase
+- Frontend: React 19, Next.js 15, Vite, Tailwind, TanStack Query
+- AI: LLM pipelines, the Anthropic SDK, retrieval and evaluation, scikit-learn
+
+## Links
+
+- [Portfolio](https://tharidu.dev/)
+- [GitHub](https://github.com/deshanekanayaka)
+- [LinkedIn](https://www.linkedin.com/in/thariduekanayaka/)
+- [CV, PDF](https://tharidu.dev/Tharidu_Ekanayaka_CV.pdf)

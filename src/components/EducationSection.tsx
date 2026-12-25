@@ -1,24 +1,33 @@
-const credentials = [
-  'University of Westminster, BSc Hons Computer Science (2026)',
-  'Westminster Award Bronze, April 2026',
-  'Meta Front-End Professional Certificate, Jan 2024',
-]
+import { GraduationCap } from 'lucide-react'
+import Section from './Section'
+import TechChip from './TechChip'
+
+const stack = ['Python', 'Java', 'React', 'Algorithms', 'Databases', 'Software Engineering']
 
 export default function EducationSection() {
   return (
-    <section id="education">
-      <div className="page-container">
-        <h2 style={{
-          fontSize: 36, fontWeight: 700, color: 'var(--text-bold)',
-          letterSpacing: '-0.03em', lineHeight: 1, marginBottom: 24,
-        }}>education.</h2>
-        <ul style={{
-          display: 'flex', flexDirection: 'column', gap: 12, paddingLeft: 20,
-          fontSize: 16, lineHeight: 1.6, color: 'var(--text-muted)',
-        }}>
-          {credentials.map(text => <li key={text}>{text}</li>)}
-        </ul>
+    <Section id="education" title="Education">
+      <div className="org">
+        <div className="org-head">
+          <h3>University of Westminster</h3>
+          <span className="org-where">London</span>
+        </div>
+        <div className="role">
+          <div className="role-head">
+            <span className="icon-box" aria-hidden="true"><GraduationCap size={14} /></span>
+            <span className="role-title">BSc Hons Computer Science, First Class</span>
+          </div>
+          <div className="role-body">
+            <div className="role-meta">
+              <span>Sep 2023 – Jun 2026</span>
+              <span>Bachelor&apos;s degree</span>
+            </div>
+            <div className="chips">
+              {stack.map(t => <TechChip key={t} label={t} />)}
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
+    </Section>
   )
 }

@@ -9,11 +9,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "lucide-react": "^0.436.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-helmet-async": "^2.0.4",
     "react-router-dom": "^6.26.0",
-    "lucide-react": "^0.436.0",
-    "react-helmet-async": "^2.0.4"
+    "simple-icons": "^16.41.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.5",
